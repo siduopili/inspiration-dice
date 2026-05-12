@@ -1,0 +1,230 @@
+.my-ideas {
+  padding: 20px 24px;
+  animation: fadeInUp 0.5s ease-out;
+}
+
+.ideas-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.ideas-title {
+  font-size: 28px;
+  color: rgba(255, 255, 255, 0.95);
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+.ideas-count {
+  font-size: 20px;
+  color: rgba(255, 255, 255, 0.7);
+  background: rgba(255, 255, 255, 0.12);
+  padding: 6px 14px;
+  border-radius: var(--radius-full, 9999px);
+  font-weight: 500;
+}
+
+.input-row {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.idea-input {
+  flex: 1;
+  height: 48px;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-radius: var(--radius-full, 9999px);
+  padding: 0 24px;
+  font-size: 24px;
+  color: #1a1a2e;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  transition: all var(--transition-normal, 250ms ease);
+
+  &:focus {
+    box-shadow: 0 4px 20px rgba(102, 126, 234, 0.2);
+    border-color: rgba(102, 126, 234, 0.3);
+  }
+}
+
+.add-btn {
+  width: 48px;
+  height: 48px;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all var(--transition-fast, 150ms ease);
+  opacity: 0.5;
+  border: 1.5px solid rgba(255, 255, 255, 0.3);
+
+  &.active {
+    background: white;
+    opacity: 1;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    border-color: transparent;
+  }
+
+  &:active {
+    transform: scale(0.9);
+  }
+
+  text {
+    font-size: 28px;
+    color: #667eea;
+    font-weight: 600;
+  }
+}
+
+.ideas-list {
+  margin-bottom: 24px;
+}
+
+.idea-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 18px;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-radius: var(--radius-lg, 16px);
+  margin-bottom: 10px;
+  animation: idea-enter 0.3s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+  opacity: 0;
+  transform: translateX(-16px);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.8);
+}
+
+@keyframes idea-enter {
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.idea-number {
+  width: 32px;
+  height: 32px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+
+  text {
+    color: white;
+    font-size: 18px;
+    font-weight: 600;
+  }
+}
+
+.idea-text {
+  flex: 1;
+  font-size: 24px;
+  color: #1a1a2e;
+  font-weight: 500;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.remove-btn {
+  width: 36px;
+  height: 36px;
+  background: #f5f5f5;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all var(--transition-fast, 150ms ease);
+
+  &:active {
+    background: #ff6b6b;
+    text {
+      color: white;
+    }
+  }
+
+  text {
+    font-size: 24px;
+    color: #8e8ea0;
+  }
+}
+
+.start-btn {
+  background: linear-gradient(135deg, #FF6B6B 0%, #FFD93D 100%);
+  border-radius: var(--radius-xl, 24px);
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  box-shadow: 0 8px 24px rgba(255, 107, 107, 0.3);
+  transition: all var(--transition-normal, 250ms ease);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+
+  &:active {
+    transform: scale(0.98);
+    box-shadow: 0 4px 12px rgba(255, 107, 107, 0.3);
+  }
+}
+
+.start-text {
+  font-size: 30px;
+  color: white;
+  font-weight: 600;
+  letter-spacing: 1px;
+}
+
+.start-hint {
+  font-size: 22px;
+  color: rgba(255, 255, 255, 0.9);
+  font-weight: 400;
+}
+
+.hint-text {
+  text-align: center;
+  padding: 16px;
+
+  text {
+    font-size: 22px;
+    color: rgba(255, 255, 255, 0.7);
+    font-weight: 400;
+  }
+}
+
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 40px 20px;
+  animation: fadeInUp 0.5s ease-out;
+}
+
+.empty-icon {
+  font-size: 48px;
+  margin-bottom: 16px;
+  opacity: 0.8;
+}
+
+.empty-text {
+  font-size: 26px;
+  color: rgba(255, 255, 255, 0.9);
+  margin-bottom: 8px;
+  font-weight: 500;
+}
+
+.empty-hint {
+  font-size: 22px;
+  color: rgba(255, 255, 255, 0.6);
+  font-weight: 400;
+}

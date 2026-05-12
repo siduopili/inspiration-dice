@@ -1,0 +1,53 @@
+@keyframes shimmer {
+  0% { background-position: -200px 0; }
+  100% { background-position: 200px 0; }
+}
+
+@mixin shim($delay: 0s) {
+  background: linear-gradient(90deg, rgba(255,255,255,0.08) 25%, rgba(255,255,255,0.15) 50%, rgba(255,255,255,0.08) 75%);
+  background-size: 400px 100%;
+  animation: shimmer 1.5s infinite;
+  animation-delay: $delay;
+}
+
+.skeleton-page {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  padding-top: 20px;
+}
+
+.sk-bar {
+  height: 56px;
+  margin: 0 24px 16px;
+  border-radius: 12px;
+  @include shim();
+}
+
+.sk-modes {
+  display: flex;
+  gap: 12px;
+  padding: 0 24px;
+  margin-bottom: 16px;
+}
+
+.sk-mode {
+  flex: 1;
+  height: 48px;
+  border-radius: 100px;
+  @include shim(0.1s);
+}
+
+.sk-tabs {
+  height: 44px;
+  margin: 0 24px 24px;
+  border-radius: 100px;
+  @include shim(0.2s);
+}
+
+.sk-dice {
+  width: 160px;
+  height: 160px;
+  margin: 60px auto;
+  border-radius: 24px;
+  @include shim(0.3s);
+}
